@@ -1,8 +1,8 @@
 # 国家队 ETF 净买卖 · 数据摘要
 
 > 数据日：2026-11-26（周四）　数据时间戳 2026-11-26 23:37　本摘要生成于 2026-11-26 23:37
-> 在线看板：https://wj624.github.io/national-team-etf-flow/
-> 机器可读：https://wj624.github.io/national-team-etf-flow/latest.json
+> 在线看板：https://etf-flow.yygq.me/
+> 机器可读：https://etf-flow.yygq.me/latest.json
 
 ## 这是什么
 

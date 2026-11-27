@@ -21,7 +21,7 @@ import json, time, os, io, sys, shutil, requests, re
 import pandas as pd
 
 # 数据源统一走 a-stock-api Worker（份额/净值/交易日历）；深交所规模直连官方 xlsx（见 _szse_scale）
-API_BASE = "https://a-stock-api.wj4020410.workers.dev"
+API_BASE = os.environ.get("A_STOCK_API_BASE", "https://stock-api.yygq.me").rstrip("/")
 
 def _api_get(path, params=None, timeout=60):
     """GET a-stock-api 端点，返回 JSON。"""

@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  *  国家队宽基 ETF 流向 · 每日自动解读邮件
- *  数据源：https://wj624.github.io/national-team-etf-flow/
+ *  数据源：https://etf-flow.yygq.me/
  *  运行环境：Google Apps Script（script.google.com）
  *  项目名建议：五、 国家队ETF流向
  *
@@ -46,9 +46,9 @@
 // ============================================================
 var CONFIG = {
   // —— 数据源 ——
-  URL_JSON: 'https://wj624.github.io/national-team-etf-flow/latest.json', // 精简结论数，9.5KB
-  URL_TEXT: 'https://wj624.github.io/national-team-etf-flow/llms.txt',    // 人话版摘要，8.3KB
-  URL_SITE: 'https://wj624.github.io/national-team-etf-flow/',
+  URL_JSON: 'https://etf-flow.yygq.me/latest.json', // 精简结论数，9.5KB
+  URL_TEXT: 'https://etf-flow.yygq.me/llms.txt',    // 人话版摘要，8.3KB
+  URL_SITE: 'https://etf-flow.yygq.me/',
 
   // —— 密钥 ——
   // ⚠️ 不要把密钥写在这里！这个文件是公开仓库的一部分，

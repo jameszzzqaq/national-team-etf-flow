@@ -5,3 +5,4 @@ __pycache__/
 # report_latest.html 供外部脚本引用。二者都不进版本库（README 13.5 自检第 5 条）。
 国家队ETF每日净买入卖出报表.html
 report_latest.html
+_cf_pages/

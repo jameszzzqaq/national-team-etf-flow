@@ -8,15 +8,15 @@
 
 
 
-- **在线报表（点开即用）**：https://wj624.github.io/national-team-etf-flow/
+- **在线报表（点开即用）**：https://etf-flow.yygq.me/
 
-- **看板中心（聚合入口）**：https://wj-dashboards.pages.dev/
+- **备用在线地址（GitHub Pages）**：https://jameszzzqaq.github.io/national-team-etf-flow/
 
-- **原版报表（上游 wwww1998）**：https://wwww1998.github.io/national-team-etf-flow/
+- **原版报表（上游 wwww1998 / wj624）**：https://wwww1998.github.io/national-team-etf-flow/ · https://github.com/wj624/national-team-etf-flow
 
-- **源码仓库**：https://github.com/wj624/national-team-etf-flow
+- **源码仓库**：https://github.com/jameszzzqaq/national-team-etf-flow
 
-- **给 AI 的摘要**：https://wj624.github.io/national-team-etf-flow/llms.txt
+- **给 AI 的摘要**：https://etf-flow.yygq.me/llms.txt
 
 
 
@@ -46,9 +46,9 @@
 
 
 
-| 项目 | 原版（wwww1998） | 本版（wj624） |
+| 项目 | 原版（wwww1998） | 本版（jameszzzqaq，fork 自 wj624） |
 |---|---|---|
-| 在线地址 | <https://wwww1998.github.io/national-team-etf-flow/> | <https://wj624.github.io/national-team-etf-flow/> |
+| 在线地址 | <https://wwww1998.github.io/national-team-etf-flow/> | <https://etf-flow.yygq.me/> |
 | 单次耗时 | 中位 **9 分 43 秒**（近 22 次：最短 4 分、最长 69 分） | **7 分 33 秒**（实测） |
 | 页面体积 | 较小（外链版） | **较大（内联版，全内联）** |
 | 沪市取数失败时 | 用东财实时快照凑数，可能写入陈旧值 | **读同源仓库整行镜像**，不齐就停在上一交易日 |
@@ -268,8 +268,8 @@ _EC_PATH = r"C:\Users\wxk11\.trae-cn\memory\echarts.min.js"
 ## 四、数据来源
 
 > 2026-11 起**不再依赖 AKShare**。份额 / 净值 / 交易日历改由自建的
-> [wj624/a-stock-api](https://github.com/wj624/a-stock-api) Worker 统一代理
-> （`https://a-stock-api.wj4020410.workers.dev`），深市份额则在仓库内直连交易所官方 xlsx。
+> [jameszzzqaq/a-stock-api](https://github.com/jameszzzqaq/a-stock-api) Worker 统一代理
+> （`https://stock-api.yygq.me`），深市份额则在仓库内直连交易所官方 xlsx。
 > 原因：AKShare 内部 `http.get` **既无 timeout 也无重试**，且 GitHub runner 的共享出口 IP 会被上交所限流，
 > 换个出口 IP（Cloudflare）才是解法。
 
@@ -535,13 +535,13 @@ Windows 下若想用计划任务托管，可参考 `update_and_push.ps1`（带�
 
 ```text
 
-在线看板      https://wj624.github.io/national-team-etf-flow/
+在线看板      https://etf-flow.yygq.me/
 
-给 AI 的摘要   https://wj624.github.io/national-team-etf-flow/llms.txt
+给 AI 的摘要   https://etf-flow.yygq.me/llms.txt
 
-精简数据      https://wj624.github.io/national-team-etf-flow/latest.json
+精简数据      https://etf-flow.yygq.me/latest.json
 
-全量数据      https://wj624.github.io/national-team-etf-flow/_etf_data.json
+全量数据      https://etf-flow.yygq.me/_etf_data.json
 
 ```
 
@@ -685,7 +685,7 @@ README.md                             本文件
 
 
 
-> 想省事就直接开 **<https://wj624.github.io/national-team-etf-flow/复制邮件脚本.html>** ——
+> 想省事就直接开 **<https://etf-flow.yygq.me/复制邮件脚本.html>** ——
 
 > 那个页面每次都从仓库拉最新代码，点「复制全文」再去 Apps Script 里粘贴就行，不用下载文件。
 
@@ -836,7 +836,7 @@ README.md                             本文件
 ```
 
 - 本仓库**只消费 Worker 的 HTTP 契约**，不消费 AKShare。上游同步、验证、部署看
-  [`wj624/a-stock-api` 的 README](https://github.com/wj624/a-stock-api/blob/main/README.md)（内含可复制给 AI 的同步提示词与 Runbook）。
+  [`jameszzzqaq/a-stock-api` 的 README](https://github.com/jameszzzqaq/a-stock-api/blob/main/README.md)（内含可复制给 AI 的同步提示词与 Runbook）。
   只要三个端点的**字段名与单位不变**，本仓库一行都不用改。
 - 依赖只有 `pandas requests openpyxl`。深交所 `SHOWTYPE=JSON` 返回 HTTP 500，**只有 xlsx 可用**，所以 `openpyxl` 不能删。
 
@@ -900,7 +900,7 @@ README.md                             本文件
 ### 13.5 可复制给 AI 的提示词
 
 ```text
-【任务】维护 https://github.com/wj624/national-team-etf-flow（中央汇金/国家队核心宽基 ETF 每日净买入卖出报表）。
+【任务】维护 https://github.com/jameszzzqaq/national-team-etf-flow（中央汇金/国家队核心宽基 ETF 每日净买入卖出报表）。
 
 【先读什么】
 1. README 第四章「数据来源」→ 认链路：份额只能来自交易所（Worker 代理上交所 / 深交所 xlsx），
@@ -908,7 +908,7 @@ README.md                             本文件
 2. README 第五章「脚本做了哪些防错校准」→ 5 条口径规则，禁止回退。
 3. README 第六章「增量缓存机制」→ _etf_shares_cache.json 是数据资产，勿删勿手改。
 4. README 第十三章（本章）→ 13.1 文件职责、13.3 七个坑、13.4 SOP。
-5. 要动取数层时，再去读 https://github.com/wj624/a-stock-api 的 README（上游映射表 + 同步提示词）。
+5. 要动取数层时，再去读 https://github.com/jameszzzqaq/a-stock-api 的 README（上游映射表 + 同步提示词）。
 
 【硬约束，违反即算错】
 - 份额数据只能来自交易所。东财快照 2026-11-02 曾对 510300 返回陈旧值（301.99 亿 vs 真值 414.01 亿），
@@ -1474,7 +1474,7 @@ GAS 只负责取数和排版，改口径只改 Python 一处」。
 `gas-national-team-daily.gs` 是仓库里的**源码副本**；每天真正在跑的是
 `script.google.com` 里用户手动粘贴的那一份。GitHub 推送**不会**更新它。改完本文件后必须做一次：
 
-1. 打开 <https://wj624.github.io/national-team-etf-flow/复制邮件脚本.html>
+1. 打开 <https://etf-flow.yygq.me/复制邮件脚本.html>
    （该页每次都 `fetch` 仓库最新的 `.gs`，无需改动它本身）；
 2. 点「复制全文」；
 3. 进 Apps Script 项目「五、 国家队ETF流向」→ 全选覆盖粘贴 → `Ctrl+S` 保存。

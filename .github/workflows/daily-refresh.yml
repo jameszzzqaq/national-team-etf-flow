@@ -73,3 +73,27 @@ jobs:
             git pull --rebase origin main || { echo "rebase 失败, 交由下一次调度重试"; exit 1; }
             git push
           fi
+
+      - name: 发布到 Cloudflare Pages (etf-flow.yygq.me)
+        if: success()
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "::warning::未配置 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID，跳过 Cloudflare Pages 发布"
+            exit 0
+          fi
+          rm -rf _cf_pages
+          mkdir -p _cf_pages
+          for f in index.html latest.json llms.txt snapshot.md _etf_data.json gas-national-team-daily.gs 复制邮件脚本.html echarts.min.js .nojekyll; do
+            [ -f "$f" ] && cp "$f" _cf_pages/
+          done
+          [ -d assets ] && cp -r assets _cf_pages/
+          npx --yes wrangler@4 pages deploy _cf_pages \
+            --project-name=national-team-etf-flow \
+            --branch=main \
+            --commit-dirty=true
+          rm -rf _cf_pages
+          echo "已同步到 https://etf-flow.yygq.me/"
