@@ -22,7 +22,7 @@ import sys
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = 'https://etf-flow.yygq.me'
+BASE = 'https://invest.yygq.me/etf-flow'
 
 # 分类展示顺序（与页面一致）
 CAT_ORDER = ['沪深300', '上证50', '中证500', '中证1000', '创业板', '创业板50',

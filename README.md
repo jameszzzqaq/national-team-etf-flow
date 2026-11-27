@@ -8,7 +8,9 @@
 
 
 
-- **在线报表（点开即用）**：https://etf-flow.yygq.me/
+- **在线报表（点开即用）**：https://invest.yygq.me/etf-flow/
+
+- **看板中心（聚合入口）**：https://invest.yygq.me/
 
 - **备用在线地址（GitHub Pages）**：https://jameszzzqaq.github.io/national-team-etf-flow/
 
@@ -16,7 +18,7 @@
 
 - **源码仓库**：https://github.com/jameszzzqaq/national-team-etf-flow
 
-- **给 AI 的摘要**：https://etf-flow.yygq.me/llms.txt
+- **给 AI 的摘要**：https://invest.yygq.me/etf-flow/llms.txt
 
 
 
@@ -48,7 +50,7 @@
 
 | 项目 | 原版（wwww1998） | 本版（jameszzzqaq，fork 自 wj624） |
 |---|---|---|
-| 在线地址 | <https://wwww1998.github.io/national-team-etf-flow/> | <https://etf-flow.yygq.me/> |
+| 在线地址 | <https://wwww1998.github.io/national-team-etf-flow/> | <https://invest.yygq.me/etf-flow/> |
 | 单次耗时 | 中位 **9 分 43 秒**（近 22 次：最短 4 分、最长 69 分） | **7 分 33 秒**（实测） |
 | 页面体积 | 较小（外链版） | **较大（内联版，全内联）** |
 | 沪市取数失败时 | 用东财实时快照凑数，可能写入陈旧值 | **读同源仓库整行镜像**，不齐就停在上一交易日 |
@@ -535,13 +537,13 @@ Windows 下若想用计划任务托管，可参考 `update_and_push.ps1`（带�
 
 ```text
 
-在线看板      https://etf-flow.yygq.me/
+在线看板      https://invest.yygq.me/etf-flow/
 
-给 AI 的摘要   https://etf-flow.yygq.me/llms.txt
+给 AI 的摘要   https://invest.yygq.me/etf-flow/llms.txt
 
-精简数据      https://etf-flow.yygq.me/latest.json
+精简数据      https://invest.yygq.me/etf-flow/latest.json
 
-全量数据      https://etf-flow.yygq.me/_etf_data.json
+全量数据      https://invest.yygq.me/etf-flow/_etf_data.json
 
 ```
 
@@ -685,7 +687,7 @@ README.md                             本文件
 
 
 
-> 想省事就直接开 **<https://etf-flow.yygq.me/复制邮件脚本.html>** ——
+> 想省事就直接开 **<https://invest.yygq.me/etf-flow/复制邮件脚本.html>** ——
 
 > 那个页面每次都从仓库拉最新代码，点「复制全文」再去 Apps Script 里粘贴就行，不用下载文件。
 
@@ -1474,7 +1476,7 @@ GAS 只负责取数和排版，改口径只改 Python 一处」。
 `gas-national-team-daily.gs` 是仓库里的**源码副本**；每天真正在跑的是
 `script.google.com` 里用户手动粘贴的那一份。GitHub 推送**不会**更新它。改完本文件后必须做一次：
 
-1. 打开 <https://etf-flow.yygq.me/复制邮件脚本.html>
+1. 打开 <https://invest.yygq.me/etf-flow/复制邮件脚本.html>
    （该页每次都 `fetch` 仓库最新的 `.gs`，无需改动它本身）；
 2. 点「复制全文」；
 3. 进 Apps Script 项目「五、 国家队ETF流向」→ 全选覆盖粘贴 → `Ctrl+S` 保存。
