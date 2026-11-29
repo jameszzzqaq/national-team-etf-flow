@@ -1,14 +1,10 @@
 name: 每日自动刷新国家队ETF报表
 
 on:
-  schedule:
-    # 刷新时刻(北京时间): 每周一至周五 23:00 跑一次
-    # A股只在周一至周五交易, 故限定工作日即可覆盖全部交易日
-    # 代价: 若交易所当日份额在 23:00 尚未发布, 报表最新数据日会滞后一天;
-    #       不会丢历史 —— 增量窗口回溯最近12天, 下一次运行自动补齐
-    # 数据未推进时 refresh.py 会沿用旧时间戳使输出字节不变, 工作流跳过提交(不产生冗余提交); 数据滞后时脚本会等待重试抓取
-    # cron 为 UTC(北京=UTC+8); 星期字段 1-5 = 周一至周五, 禁止用 7
-    - cron: "0 15 * * 1-5"   # 23:00 北京 周一至周五
+  # 定时调度已迁移至 invest-hub Cloudflare Worker Cron（UTC 15:00 Mon-Fri = 北京时间 23:00）
+  # 经 workflow_dispatch 准点触发，避免 GitHub Actions schedule 排队延迟或丢跑。
+  # schedule:
+  #   - cron: "0 15 * * 1-5"   # 23:00 北京 周一至周五
   workflow_dispatch:
 
 permissions:
