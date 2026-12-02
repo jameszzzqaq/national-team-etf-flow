@@ -17,6 +17,7 @@ def _worker_headers(extra=None):
     return h
 
 from datetime import datetime, timedelta, timezone
+BJT = timezone(timedelta(hours=8))
 import json, time, os, io, sys, shutil, requests, re
 import pandas as pd
 
@@ -80,7 +81,7 @@ def incremental_dates(cache, cal_days):
     """增量拉取窗口: 有缓存则只拉最近若干天(含补拉最近12天以便捕获晚发布), 无缓存则全量构建;
     缓存起始晚于5年窗口时, 从5年起点补齐缺失历史(仅需一次, 补足后缓存即含完整5年)."""
     hist = (cache or {}).get("shares", {})
-    today = datetime.now()
+    today = datetime.now(BJT).replace(tzinfo=None)
     if not hist:
         return natural_dates(cal_days)
     try:
@@ -271,7 +272,7 @@ def retry(fn, tries=3, gap=2):
     raise RuntimeError(last)
 
 def natural_dates(n):
-    dates, d = [], datetime.now()
+    dates, d = [], datetime.now(BJT).replace(tzinfo=None)
     while len(dates) < n:
         if d.weekday() < 5:
             dates.append(d.strftime("%Y%m%d"))
@@ -290,7 +291,7 @@ def fetch_kline(dates, secid="1.000985"):
     headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://quote.eastmoney.com/"}
 
     def _get():
-        j = requests.get(url, headers=headers, timeout=45).json()
+        j = requests.get(url, headers=headers, timeout=15).json()
         if not isinstance(j, dict):
             raise ValueError("bad resp type")
         ks = (j or {}).get("data", {}).get("klines")
@@ -298,7 +299,7 @@ def fetch_kline(dates, secid="1.000985"):
             raise ValueError("empty klines")
         return ks
 
-    data = retry(_get, tries=5, gap=6)
+    data = retry(_get, tries=2, gap=2)
     m = {}
     for line in data:
         f = line.split(",")
@@ -325,7 +326,7 @@ def fetch_kline_tx(dates, tx_code="sh000985"):
     headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://gu.qq.com/"}
 
     def _get():
-        j = requests.get(url, headers=headers, timeout=45).json()
+        j = requests.get(url, headers=headers, timeout=20).json()
         if not isinstance(j, dict):
             raise ValueError("bad resp type")
         d = j.get("data")
@@ -345,7 +346,7 @@ def fetch_kline_tx(dates, tx_code="sh000985"):
             raise ValueError("empty tx klines")
         return rows
 
-    rows = retry(_get, tries=8, gap=8)
+    rows = retry(_get, tries=4, gap=3)
     m = {}
     for f in rows:
         try:
@@ -648,17 +649,17 @@ def main():
     w_sum = cum(week_days); m_sum = cum(month_days)
 
     lpub = last_published_state()
-    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-    if lpub and lpub.get("day") == today:
+    stamp = datetime.now(BJT).strftime("%Y-%m-%d %H:%M")
+    if os.environ.get("FORCE_STAMP") != "1" and lpub and lpub.get("day") == today:
         stamp = lpub.get("updated") or stamp
-    # 各类指数K线: 逐类尝试东财secid, 失败退腾讯; 全部失败则该类为 None 列表
+    # 各类指数K线: 逐类优先腾讯源, 失败退东财secid; 全部失败则该类为 None 列表
     cat_kline = {}
     for _cat, (_e_sec, _tx) in CAT_INDEX.items():
         try:
-            cat_kline[_cat] = fetch_kline(dates_sorted, _e_sec)
+            cat_kline[_cat] = fetch_kline_tx(dates_sorted, _tx)
         except Exception as _e:
             try:
-                cat_kline[_cat] = fetch_kline_tx(dates_sorted, _tx)
+                cat_kline[_cat] = fetch_kline(dates_sorted, _e_sec)
             except Exception as _e2:
                 print(f"指数K线失败 {_cat}: {_e2}", flush=True)
                 cat_kline[_cat] = [None] * len(dates_sorted)
@@ -673,13 +674,13 @@ def main():
         "etfs": [],
     }
     try:
-        payload["kline"] = fetch_kline(dates_sorted)
-        print("中证全指K线已更新", flush=True)
+        payload["kline"] = fetch_kline_tx(dates_sorted)
+        print("中证全指K线已更新(腾讯源)", flush=True)
     except Exception as e:
-        print("东财K线失败, 尝试腾讯源:", e)
+        print("腾讯K线失败, 尝试东财源:", e)
         try:
-            payload["kline"] = fetch_kline_tx(dates_sorted)
-            print("腾讯K线已更新", flush=True)
+            payload["kline"] = fetch_kline(dates_sorted)
+            print("中证全指K线已更新(东财源)", flush=True)
         except Exception as e2:
             print("K线拉取失败(报表其余部分不受影响):", e2)
             payload["kline"] = [None] * len(dates_sorted)
@@ -794,7 +795,7 @@ def render_html(p):
     month_days = dates[-21:]
     halfyear_days = dates[-120:]
     oneyear_days = dates[-242:]
-    cur_year = str(datetime.now().year)
+    cur_year = str(datetime.now(BJT).year)
     ytd_days = [d for d in dates if str(d)[:4] == cur_year]
     week_tot = sum(dt.get(d, 0) for d in week_days)
     month_tot = sum(dt.get(d, 0) for d in month_days)

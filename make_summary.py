@@ -19,7 +19,9 @@
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+BJT = timezone(timedelta(hours=8))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = 'https://invest.yygq.me/etf-flow'
@@ -293,7 +295,7 @@ def build(p):
         # updated 是「数据本身的时间戳」（数据未推进时 refresh.py 会沿用旧值以跳过提交），
         # generated 才是「本文件生成时间」，两者不是一回事，邮件里要分开显示。
         'updated': p.get('updated') or '',
-        'generated': datetime.now().strftime('%Y-%m-%d %H:%M'),
+        'generated': datetime.now(BJT).strftime('%Y-%m-%d %H:%M'),
         'asof': asof,
         'asof_weekday': weekday_cn(asof),
         'scope': {'etfs': len(etfs_raw), 'cats': len(CAT_ORDER), 'days': n_days,

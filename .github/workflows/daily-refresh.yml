@@ -6,6 +6,12 @@ on:
   # schedule:
   #   - cron: "0 15 * * 1-5"   # 23:00 北京 周一至周五
   workflow_dispatch:
+    inputs:
+      force_stamp:
+        description: "强制刷新更新时间（即使数据日未推进）"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -14,7 +20,9 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     env:
+      TZ: Asia/Shanghai
       A_STOCK_API_KEY: ${{ secrets.A_STOCK_API_KEY }}
+      FORCE_STAMP: ${{ inputs.force_stamp && '1' || '' }}
     # 不加这行的默认上限是 360 分钟(6 小时)：某个数据接口不返回时任务会一直挂着，
     # 白占一个并发位，且日志要等很久才看得到。
     # 实测正常一轮 7~10 分钟(refresh.py 数据滞后自检最多再等 150s×2=300s), 极端情况约 15 分钟;
